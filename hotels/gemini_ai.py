@@ -27,7 +27,6 @@ def discover_models():
     except Exception as e:
         print(f"Model discovery failed: {e}")
 
-    # Fallback ordering if discovery fails
     return ['gemini-1.5-flash-latest', 'gemini-1.5-pro-latest', 'gemini-1.0-pro', 'gemini-2.5-flash']
 
 def initialize_gemini():
@@ -39,13 +38,11 @@ def generate_trip_plan(destination, duration, activities, companions, start_date
     """Generate a personalized trip plan using Gemini AI."""
     model_names = initialize_gemini()
     
-    # Format date for display
     from datetime import datetime, timedelta
     start = datetime.strptime(start_date, '%Y-%m-%d')
     end = start + timedelta(days=duration-1)
     end_date = end.strftime('%Y-%m-%d')
     
-    # Add travel information to prompt if provided
     travel_info = ""
     if origin_location and transportation_mode:
         travel_info = f"""
@@ -54,7 +51,6 @@ def generate_trip_plan(destination, duration, activities, companions, start_date
         - Transportation mode: {transportation_mode}
         """
     
-    # Create a detailed prompt for Gemini
     prompt = f"""
     Create a personalized {duration}-day trip itinerary for {destination} from {start_date} to {end_date}.
     This is for a {companions} trip focusing on these activities: {activities}.
